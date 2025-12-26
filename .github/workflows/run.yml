@@ -8,21 +8,17 @@ on:
 jobs:
   keep-alive:
     runs-on: self-hosted
-    timeout-minutes: 0   # IMPORTANT: no timeout
+    timeout-minutes: 0
 
     steps:
       - name: Checkout repo
         uses: actions/checkout@v4
 
-      - name: Keep runner alive
+      - name: Keep runner alive (Windows)
+        shell: powershell
         run: |
-          echo "Runner started – keeping repo alive 24x7"
-          while true
-          do
-            echo "Still alive: $(date)"
-            sleep 60
-          done
-
-
-      - name: Run bot
-        run: python spbot5.py
+          Write-Host "Runner started – keeping repo alive 24x7"
+          while ($true) {
+            Write-Host "Still alive: $(Get-Date)"
+            Start-Sleep -Seconds 60
+          }
