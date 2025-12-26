@@ -11,8 +11,17 @@ jobs:
     timeout-minutes: 0
 
     steps:
-      - name: Checkout repo
+      - name: Fix Git safe directory
+        shell: powershell
+        run: |
+          git config --global --add safe.directory "*"
+
+      - name: Checkout repo (safe)
         uses: actions/checkout@v4
+        with:
+          clean: true
+          fetch-depth: 1
+          persist-credentials: false
 
       - name: Keep runner alive (Windows)
         shell: powershell
