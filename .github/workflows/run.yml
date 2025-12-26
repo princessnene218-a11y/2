@@ -26,8 +26,8 @@ jobs:
       - name: Keep runner alive (Windows)
         shell: powershell
         run: |
-          Write-Host "Runner started – keeping repo alive 24x7"
+          Write-Host 'Runner started - keeping repo alive 24x7'
           while ($true) {
-            Write-Host "Still alive: $(Get-Date)"
+            Write-Host ('Still alive: ' + (Get-Date))
             Start-Sleep -Seconds 60
           }
